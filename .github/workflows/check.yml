@@ -1,0 +1,17 @@
+name: TPR1
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: make test
+      - run: git archive -o builder.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: touareg-plus-data-builder
+          path: builder.zip

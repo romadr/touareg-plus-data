@@ -1,0 +1,9 @@
+private/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.tpr
+*.tpr.idx
+*.manifest
+*.zip
